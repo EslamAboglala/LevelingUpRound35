@@ -1,18 +1,22 @@
 # LevelingUpRound35
 
-LevelingUpRound35 is a Java browser-automation project that uses Selenium WebDriver and TestNG to exercise user-facing web scenarios. It follows the Page Object Model: page classes encapsulate browser interactions, while test classes define the scenarios and assertions.
+LevelingUpRound35 is a Java browser-automation project that uses Selenium WebDriver and TestNG to exercise user-facing web scenarios. It follows a fluent Page Object Model under `automatesttasks`: page classes extend `BasePage` to encapsulate browser interactions and explicit waits, `BaseTest` manages `ThreadLocal<WebDriver>` lifecycles, and test classes define scenarios and assertions.
 
-The test suite covers DuckDuckGo searches and page elements, checkbox interactions, W3Schools table data, file uploads, and jQuery UI drag-and-drop behavior. TestNG suite configuration is in `src/test/resources/TestSuite.xml`.
+The test suite covers DuckDuckGo searches and page elements, checkbox interactions, W3Schools table data, file uploads, and jQuery UI drag-and-drop behavior. Test variables (URLs, upload image path, and per-test browser override) live in `src/test/resources/test-variables.json` and are loaded via `TestConfig`, while Maven Surefire automatically discovers and executes all TestNG test classes.
 
 ## Requirements
 
 - Java 25
 - Maven
-- Google Chrome and Mozilla Firefox for the configured browser tests
+- Google Chrome and Mozilla Firefox for browser tests
 
 ## Browser configuration
 
-Set `TargetBrowser` in `src/test/resources/browser.properties` to `chrome` or `firefox`. Chrome is the default for tests that use the configured browser. The Firefox-specific DuckDuckGo test is configured separately in `TestSuite.xml`.
+Configure `src/test/resources/browser.properties`:
+
+- `TargetBrowser`: `chrome`, `firefox`, or `edge` (`chrome` by default; the Firefox-specific DuckDuckGo search test uses `@TargetBrowser("firefoxBrowser")` from `test-variables.json`).
+- `Headless`: `true` (default, runs Chrome/Edge with `--headless=new` and Firefox with `-headless`; individual tests annotated with `@Headed` run in a visible window) or `false` for headed execution.
+- `ExecutionMode`: `local` (default) or `grid`.
 
 ## Optional local Selenium Grid
 
@@ -32,7 +36,7 @@ Grid execution is opt-in. Set `ExecutionMode=grid` and `GridUrl=http://localhost
 
 ## Run the tests
 
-Run the TestNG suite with Maven:
+Run the full TestNG suite headless with Maven:
 
 ```bash
 mvn test
@@ -40,7 +44,7 @@ mvn test
 
 ## GitHub Actions
 
-The `Maven Test Suite` workflow in `.github/workflows/maven-tests.yml` runs the full TestNG suite on every push and pull request, and can also be started manually. It uses Java 25 and runs the local Chrome and Firefox sessions in a virtual display; no Selenium Grid or GitHub secrets are required. Some tests assert live website content, so changes to search results or page titles can cause a test run to fail even when the workflow setup is working.
+The `Maven Test Suite` workflow in `.github/workflows/maven-tests.yml` runs the full TestNG suite on every push and pull request, and can also be started manually. It uses Java 25 and runs headless Chrome and Firefox sessions; no Selenium Grid or GitHub secrets are required. Some tests assert live website content, so changes to search results or page titles can cause a test run to fail even when the workflow setup is working.
 
 To trigger a run from the command line, authenticate GitHub CLI once with `gh auth login`, then run this from the repository:
 

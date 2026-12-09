@@ -1,0 +1,9 @@
+{
+  "duckDuckGoUrl": "https://duckduckgo.com/",
+  "checkboxesUrl": "http://the-internet.herokuapp.com/checkboxes",
+  "w3SchoolsHtmlTableUrl": "https://www.w3schools.com/html/html_tables.asp",
+  "fileUploadUrl": "http://the-internet.herokuapp.com/upload",
+  "jQueryUiDroppableUrl": "https://jqueryui.com/resources/demos/droppable/default.html",
+  "uploadImageResourcePath": "images/upload-test.png",
+  "firefoxBrowser": "firefox"
+}
